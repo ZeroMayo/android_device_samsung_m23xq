@@ -1000,7 +1000,6 @@ vendor/lib64/liboemcrypto.so
 
 # WiFi
 vendor/bin/hw/macloader
-vendor/bin/argosd
 vendor/bin/cnss-daemon
 vendor/firmware/Data.msc
 

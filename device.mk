@@ -72,6 +72,10 @@ PRODUCT_PACKAGES += \
 
 $(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH):libinit_samsung_m23xq)
 
+# Argos QoS
+PRODUCT_PACKAGES += \
+    argosd
+
 # Audio
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
