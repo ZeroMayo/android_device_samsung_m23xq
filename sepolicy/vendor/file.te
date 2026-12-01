@@ -10,7 +10,6 @@ type vendor_convergence_data_file, file_type, data_file_type;
 
 # Display
 type vendor_sysfs_display, fs_type, sysfs_type;
-type vendor_sysfs_mdnie, fs_type, sysfs_type;
 
 # EFS
 type app_efs_file, file_type;
@@ -19,7 +18,6 @@ type camera_efs_file, file_type;
 type dak_efs_file, file_type;
 type imei_efs_file, file_type;
 type sec_efs_file, file_type;
-type spen_efs_file, file_type;
 type wifi_efs_file, file_type;
 
 # Fastcharge
@@ -63,9 +61,6 @@ allow omr_file labeledfs:filesystem associate;
 
 type spu_file, fs_type;
 allow spu_file labeledfs:filesystem associate;
-
-# S pen
-type vendor_sysfs_spen, sysfs_type, fs_type;
 
 # Thermal
 type vendor_sysfs_thermal, fs_type, sysfs_type;
