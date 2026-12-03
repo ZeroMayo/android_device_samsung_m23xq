@@ -40,14 +40,10 @@ genfscon sysfs /devices/virtual/camera/rear/supported_cameraIds  u:object_r:vend
 
 # Display
 genfscon sysfs /devices/virtual/lcd/panel                        u:object_r:vendor_sysfs_display:s0
-genfscon sysfs /devices/virtual/mdnie                            u:object_r:vendor_sysfs_mdnie:s0
 
 # Fastcharge
 genfscon sysfs /devices/virtual/sec/switch                       u:object_r:sysfs_sec_fastcharge:s0
 genfscon sysfs /devices/virtual/sec/switch/afc_disable           u:object_r:sysfs_sec_fastcharge_writable:s0
-
-# Hall
-genfscon sysfs /devices/virtual/sec/hall_ic/hall_detect          u:object_r:vendor_sysfs_sensors:s0
 
 # Input
 genfscon proc /bus/input/devices                                 u:object_r:proc_bus_input:s0
@@ -72,9 +68,6 @@ genfscon sysfs /power/cpufreq_table              u:object_r:sysfs_power:s0
 genfscon sysfs /power/over_limit                 u:object_r:sysfs_power:s0
 
 # Sensors
-genfscon sysfs /devices/virtual/sensors/flip_cover_detector_sensor/factory_cover_status     u:object_r:vendor_sysfs_sensors:s0
-genfscon sysfs /devices/virtual/sensors/flip_cover_detector_sensor/nfc_cover_status         u:object_r:vendor_sysfs_sensors:s0
-
 genfscon sysfs /devices/virtual/sensors/accelerometer_sensor/calibration                    u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/virtual/sensors/accelerometer_sensor/lowpassfilter                  u:object_r:vendor_sysfs_sensors:s0
 genfscon sysfs /devices/virtual/sensors/accelerometer_sensor/name                           u:object_r:vendor_sysfs_sensors:s0
