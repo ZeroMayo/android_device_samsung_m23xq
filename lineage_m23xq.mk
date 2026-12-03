@@ -1,30 +1,35 @@
 #
-# SPDX-FileCopyrightText: The LineageOS Project
+# Copyright (C) 2022-2025 The LineageOS Project
+# Copyright (C) 2025-2026 The Evolution X Project
 # SPDX-License-Identifier: Apache-2.0
 #
-#
 
-# Inherit device configuration
-$(call inherit-product, device/samsung/m23xq/device.mk)
-
-# Inherit from the 64 bit configuration
+# Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 
-# Inherit from the common Open Source product configuration
-$(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
+# Camera
+TARGET_SUPPORTS_OMX_SERVICE := false
 
-# Inherit some common Lineage stuff
+$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+
+# Inherit from device makefile
+$(call inherit-product, device/samsung/m23xq/device.mk)
+
+# Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Setup dalvik vm configs
-$(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
+# Evolution X Flags
+TARGET_SUPPORT_BOOT_ANIMATIONS := true
+BUILD_BCR := true
 
-# Installs gsi keys into ramdisk, to boot a GSI with verified boot.
-$(call inherit-product, $(SRC_TARGET_DIR)/product/developer_gsi_keys.mk)
+WITH_GMS := true
+EVO_BUILD_TYPE := Unofficial
+TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_INCLUDE_BOOT_ANIMATIONS := true
 
-# Boot animation
-TARGET_BOOTANIMATION_PRELOAD := true
-TARGET_BOOTANIMATION_TEXTURE_CACHE := true
+TARGET_ENABLE_BLUR := true
+
+# Display
 TARGET_SCREEN_HEIGHT := 2408
 TARGET_SCREEN_WIDTH := 1080
 
@@ -34,13 +39,6 @@ PRODUCT_BRAND := samsung
 PRODUCT_MODEL := SM-M236B
 PRODUCT_MANUFACTURER := samsung
 PRODUCT_GMS_CLIENTID_BASE := android-samsung
-
-PRODUCT_SHIPPING_API_LEVEL := 31
-
-# Security patch
-VENDOR_SECURITY_PATCH := 2026-02-05
-
-TARGET_SUPPORTS_OMX_SERVICE := false
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="m23xqxx-user 14 UP1A.231005.007 M236BXXSEEZB2 release-keys" \
